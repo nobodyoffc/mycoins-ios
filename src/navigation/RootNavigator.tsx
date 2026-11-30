@@ -26,6 +26,8 @@ import {TxDetailScreen} from '../screens/TxDetailScreen';
 import {SettingsScreen} from '../screens/SettingsScreen';
 import {SwapListScreen} from '../screens/SwapListScreen';
 import {SwapDetailScreen} from '../screens/SwapDetailScreen';
+import {SwapOrderScreen} from '../screens/SwapOrderScreen';
+import {SwapTracker} from '../components/SwapTracker';
 
 import {BackHandler, Platform} from 'react-native';
 import {colors} from '../utils/theme';
@@ -128,6 +130,11 @@ function SwapNavigator() {
         name="SwapDetail"
         component={SwapDetailScreen}
         options={pushedHeader(t('nav.swap'))}
+      />
+      <SwapStack.Screen
+        name="SwapOrder"
+        component={SwapOrderScreen}
+        options={pushedHeader(t('nav.swapStatus'))}
       />
     </SwapStack.Navigator>
   );
@@ -278,7 +285,10 @@ export function RootNavigator() {
   return (
     <NavigationContainer ref={navigationRef}>
       {isLoggedIn ? (
-        <MainTabs />
+        <>
+          <MainTabs />
+          <SwapTracker />
+        </>
       ) : (
         <AuthStack.Navigator screenOptions={{headerShown: false}}>
           <AuthStack.Screen name="Login" component={LoginScreen} />
