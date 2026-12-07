@@ -2326,7 +2326,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   FBLazyVector: c00c20551d40126351a6783c47ce75f5b374851b
-  hermes-engine: 29edd00d2f46b54aeae5f7f36d23c0bc73f12e9d
+  hermes-engine: d908fa2cce5b0a75f7906c62b23fcacf564ffb7d
   RCTDeprecation: 3bb167081b134461cfeb875ff7ae1945f8635257
   RCTRequired: 74839f55d5058a133a0bc4569b0afec750957f64
   RCTSwiftUI: 87a316382f3eab4dd13d2a0d0fd2adcce917361a
@@ -2335,7 +2335,7 @@ SPEC CHECKSUMS:
   React: 1b1536b9099195944034e65b1830f463caaa8390
   React-callinvoker: 6dff6d17d1d6cc8fdf85468a649bafed473c65f5
   React-Core: 00faa4d038298089a1d5a5b21dde8660c4f0820d
-  React-Core-prebuilt: 40cd536f473e07507677e75e4a3707b4548dd91f
+  React-Core-prebuilt: ba8bb6e965db8ca6f6f60c021e840f26943c73ef
   React-CoreModules: a17807f849bfd86045b0b9a75ec8c19373b482f6
   React-cxxreact: c7b53ace5827be54048288bce5c55f337c41e95f
   React-debug: e1f00fcd2cef58a2897471a6d76a4ef5f5f90c74
@@ -2401,7 +2401,7 @@ SPEC CHECKSUMS:
   ReactCodegen: b3184a229afd01e7f8058dd81b805b843caa2bf9
   ReactCommon: fe2a3af8975e63efa60f95fca8c34dc85deee360
   ReactNativeCameraKit: 3f6bf3dcca4ef62c25def4fac87d4df5c5f76404
-  ReactNativeDependencies: 99b0cf2fe8f94596530aedde9b16f7ff4dc6ffff
+  ReactNativeDependencies: c46aeb1cd36484430d13acf06f5c90b3423e0752
   RNCAsyncStorage: 5e197bc83d4c08d6efb9d7620b7ad2c73dbc2414
   RNCClipboard: 715fa7c6c8366f17d00f05a439ee7488f390fa5f
   RNFS: 89de7d7f4c0f6bafa05343c578f61118c8282ed8
