@@ -17,6 +17,7 @@
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		77AE487414B6F6990B8BDF7B /* WalkthroughTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDC5A9FA6AC4689F97C9B4E1 /* WalkthroughTests.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		8ADB1A2FE60B975E3CFE2048 /* ScreenSecurity.m in Sources */ = {isa = PBXBuildFile; fileRef = CD3558703F7F23E96B356FB4 /* ScreenSecurity.m */; };
 		AA8632F8C5F2798BC9126DCE /* thread.c in Sources */ = {isa = PBXBuildFile; fileRef = A8D3B99647430B068FA69B60 /* thread.c */; };
 		AC44D4180946F7FBCE69F142 /* encoding.c in Sources */ = {isa = PBXBuildFile; fileRef = 7E30397448918B35CED5F86A /* encoding.c */; };
 		B67A7316357B5CF86904E3AE /* blake2b.c in Sources */ = {isa = PBXBuildFile; fileRef = 7BF66DA8C68005365D69B63D /* blake2b.c */; };
@@ -59,6 +60,7 @@
 		A4F6330AC756BA4FBD8D640E /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		A814A66AC9D0DFABFEB8116B /* MyCoinsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MyCoinsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A8D3B99647430B068FA69B60 /* thread.c */ = {isa = PBXFileReference; includeInIndex = 1; name = thread.c; path = MyCoins/Argon2/thread.c; sourceTree = "<group>"; };
+		CD3558703F7F23E96B356FB4 /* ScreenSecurity.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = ScreenSecurity.m; path = MyCoins/ScreenSecurity.m; sourceTree = "<group>"; };
 		CDC789B1D152C16F45D97758 /* argon2.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = argon2.h; path = MyCoins/Argon2/include/argon2.h; sourceTree = "<group>"; };
 		D48173D2A5BDE76AE35B5CAB /* core.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = core.h; path = MyCoins/Argon2/core.h; sourceTree = "<group>"; };
 		E5577C1138B787B5372D72E6 /* encoding.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = encoding.h; path = MyCoins/Argon2/encoding.h; sourceTree = "<group>"; };
@@ -99,6 +101,7 @@
 				ED98982A7A21278134DD5A0A /* InfoPlist.strings */,
 				88149AD5435C3230BDBAEB38 /* MCArgon2.m */,
 				382246D8CD0ED04A3FB35F84 /* Argon2 */,
+				CD3558703F7F23E96B356FB4 /* ScreenSecurity.m */,
 			);
 			name = MyCoins;
 			sourceTree = "<group>";
@@ -376,6 +379,7 @@
 				F811C10F88FEB2FE4E2F0724 /* ref.c in Sources */,
 				AA8632F8C5F2798BC9126DCE /* thread.c in Sources */,
 				B67A7316357B5CF86904E3AE /* blake2b.c in Sources */,
+				8ADB1A2FE60B975E3CFE2048 /* ScreenSecurity.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
