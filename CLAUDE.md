@@ -47,6 +47,12 @@ with the `android/` folder dropped and the `ios/` target finished.
   0.85 on iOS.
 - The Podfile raises every pod's deployment target to 15.1; Xcode 27 refuses
   less.
+- The box for Safe's signed TX (`PasteSignedModal.tsx`) does not read the
+  clipboard by itself: iOS asks the user each time an app reads what another
+  app copied. It reads it only on the "Paste from clipboard" button, with a
+  hint that says so (`send.safePasteHintManual`).
+- Choosing QR images from the photo library (`react-native-image-picker`,
+  `rn-qr-generator`) needs `NSPhotoLibraryUsageDescription`, in both languages.
 - iPhone only (`TARGETED_DEVICE_FAMILY = 1`). The layouts are phone layouts.
 
 ## Taken from the Mac app

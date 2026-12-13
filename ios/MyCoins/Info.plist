@@ -57,6 +57,8 @@
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 	</array>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Read QR codes from your photos, such as a signed transaction from Safe.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Save your avatar image to the photo library.</string>
 	<key>NSCameraUsageDescription</key>
