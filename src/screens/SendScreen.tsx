@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useState} from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {
   View,
   Text,
@@ -81,6 +81,9 @@ function PaymentHighlight({amount, to, color}: {amount: string; to: string; colo
     </View>
   );
 }
+
+/** iOS: how long a modal takes to go before the next may come. */
+const MODAL_GAP_MS = 500;
 
 export function SendScreen({route, navigation}: any) {
   const t = useT();
@@ -267,6 +270,31 @@ export function SendScreen({route, navigation}: any) {
   const isWholeSigned = (hex: string) =>
     safeRequest?.eth ? isWholeSignedEthTx(hex) : joinSignedParts([hex]).complete;
 
+  // iOS can't present a modal while another is still being dismissed: the
+  // new one may never show, or a dismissed one may stay on screen and take
+  // every touch. So between Safe's modals there is a short gap with none
+  // shown: the old one goes, then the new one comes.
+  const [modalGap, setModalGap] = useState(false);
+  const swapModals = (change: () => void) => {
+    if (Platform.OS !== 'ios') {
+      change();
+      return;
+    }
+    setModalGap(true);
+    change();
+    setTimeout(() => setModalGap(false), MODAL_GAP_MS);
+  };
+  // The sent TX, announced once the last modal has gone (iOS: its onDismiss).
+  const sentTxid = useRef<string | null>(null);
+  const announceSent = () => {
+    const txid = sentTxid.current;
+    if (!txid) return;
+    sentTxid.current = null;
+    Alert.alert(t('send.transactionSent'), t('send.txid', {txid}), [
+      {text: t('common.ok'), onPress: () => navigation.goBack()},
+    ]);
+  };
+
   const closeSafeSign = () => {
     setSafeRequest(null);
     setSignedParts([]);
@@ -278,14 +306,18 @@ export function SendScreen({route, navigation}: any) {
 
   /** One scanned code of Safe's signed TX; checks and offers to broadcast once whole. */
   const handleSignedScanned = (value: string) => {
-    setShowSignedScanner(false);
-    acceptSignedParts([value]);
+    swapModals(() => {
+      setShowSignedScanner(false);
+      acceptSignedParts([value]);
+    });
   };
 
   // Safe's "Copy Result" gives the whole signed TX; one code's text also works.
   const handlePastedSigned = (hex: string) => {
-    setShowPasteSigned(false);
-    acceptSignedParts([hex]);
+    swapModals(() => {
+      setShowPasteSigned(false);
+      acceptSignedParts([hex]);
+    });
   };
 
   /** Adds signed-TX text (a scan, a paste, or codes read from images) and checks it once whole. */
@@ -346,13 +378,12 @@ export function SendScreen({route, navigation}: any) {
         timestamp: Date.now(),
         balanceAtSend: balance.balanceRaw,
       });
+      // Shown after the modal has gone, so nothing covers it: on iOS from
+      // the modal's onDismiss, elsewhere after its fade.
+      sentTxid.current = txid;
       closeSafeSign();
-      // After the modals have gone, so nothing covers it.
-      setTimeout(() => {
-        Alert.alert(t('send.transactionSent'), t('send.txid', {txid}), [
-          {text: t('common.ok'), onPress: () => navigation.goBack()},
-        ]);
-      }, 400);
+      // iOS too, in case onDismiss never comes; it is shown once either way.
+      setTimeout(announceSent, Platform.OS === 'ios' ? 1500 : 400);
     } catch (err: any) {
       // Back to the prompt with the error: Broadcast is one tap to try again.
       setSignError(`${t('send.sendFailed')}: ${err.message}`);
@@ -581,26 +612,38 @@ export function SendScreen({route, navigation}: any) {
       />
 
       <SafeSignModal
-        visible={!!safeRequest && !showSignedScanner && !showPasteSigned && !broadcasting && !signedReady}
+        visible={!!safeRequest && !modalGap && !showSignedScanner && !showPasteSigned && !broadcasting && !signedReady}
         chunks={safeRequest ? qrChunks(safeRequest.json) : []}
         text={safeRequest?.json ?? ''}
         scannedParts={joinSignedParts(signedParts, isWholeSigned).complete ? 0 : signedParts.length}
         error={signError}
         color={color}
-        onScanSigned={() => setShowSignedScanner(true)}
-        onPasteSigned={() => setShowPasteSigned(true)}
+        onScanSigned={() => swapModals(() => setShowSignedScanner(true))}
+        onPasteSigned={() => swapModals(() => setShowPasteSigned(true))}
         onClose={closeSafeSign}
       />
 
+      {/* Confirm, then the wait while it broadcasts: one modal, so iOS never
+          swaps modals at the tap. */}
       <Modal
-        visible={!!safeRequest && !!signedReady && !broadcasting}
+        visible={(!!safeRequest && !!signedReady && !modalGap) || broadcasting}
         transparent
         animationType="fade"
+        onDismiss={announceSent}
         onRequestClose={() => {
-          setSignedReady(null);
-          setSignError(null);
+          if (broadcasting) return;
+          swapModals(() => {
+            setSignedReady(null);
+            setSignError(null);
+          });
         }}>
         <View style={styles.modalOverlay}>
+          {broadcasting ? (
+            <View style={[styles.modalContent, styles.waitingBox]}>
+              <ActivityIndicator size="large" color={color} />
+              <Text style={styles.waitingText}>{t('send.safeBroadcasting')}</Text>
+            </View>
+          ) : (
           <View style={styles.modalContent}>
             <Text style={styles.modalTitle}>{t('send.safeConfirmTitle')}</Text>
             {safeRequest && signedReady && (
@@ -633,40 +676,36 @@ export function SendScreen({route, navigation}: any) {
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.confirmCancel}
-              onPress={() => {
-                setSignedReady(null);
-                setSignError(null);
-              }}>
+              onPress={() =>
+                swapModals(() => {
+                  setSignedReady(null);
+                  setSignError(null);
+                })
+              }>
               <Text style={styles.confirmCancelText}>{t('common.cancel')}</Text>
             </TouchableOpacity>
           </View>
-        </View>
-      </Modal>
-
-      <Modal visible={broadcasting} transparent animationType="fade" onRequestClose={() => {}}>
-        <View style={styles.modalOverlay}>
-          <View style={[styles.modalContent, styles.waitingBox]}>
-            <ActivityIndicator size="large" color={color} />
-            <Text style={styles.waitingText}>{t('send.safeBroadcasting')}</Text>
-          </View>
+          )}
         </View>
       </Modal>
 
       <PasteSignedModal
-        visible={!!safeRequest && showPasteSigned}
+        visible={!!safeRequest && showPasteSigned && !modalGap}
         color={color}
         onSubmit={handlePastedSigned}
-        onClose={() => setShowPasteSigned(false)}
+        onClose={() => swapModals(() => setShowPasteSigned(false))}
       />
 
       <QrScannerModal
-        visible={showSignedScanner}
-        onClose={() => setShowSignedScanner(false)}
+        visible={showSignedScanner && !modalGap}
+        onClose={() => swapModals(() => setShowSignedScanner(false))}
         onScanned={handleSignedScanned}
-        onImages={values => {
-          setShowSignedScanner(false);
-          acceptSignedParts(values);
-        }}
+        onImages={values =>
+          swapModals(() => {
+            setShowSignedScanner(false);
+            acceptSignedParts(values);
+          })
+        }
       />
 
       <Modal
